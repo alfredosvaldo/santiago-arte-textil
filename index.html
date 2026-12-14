@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Arte Textil</title>
+<meta name="claude:search" content="Website for a Latin American textile studies center that runs small-group weaving residencies and cultural journeys in the Peruvian Andes, coastal Chile and across Latin America, in English or Spanish via a language toggle. Visitors watch looping Andean weaving videos, follow a fleece-to-fabric story, compare residencies, read an FAQ for American travelers and send a booking request. Moss-green and alpaca palette with cochineal accents, condensed headlines and full-bleed video, like a boutique travel or craft-tourism site.">
+<meta name="description" content="Small-group textile residencies in the Andes. Learn backstrap weaving, natural dyes and embroidery with master weavers and textile historians. Since 2011.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27100 98 452 490%27%3E%3Cg fill=%27%234F5A2C%27%3E%3Crect x=%27183%27 y=%27159%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27391%27 y=%27159%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27287%27 y=%27286%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27183%27 y=%27413%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27391%27 y=%27413%27 width=%2778%27 height=%27114%27/%3E%3C/g%3E%3Cg fill=%27%238A9E4E%27%3E%3Crect x=%27287%27 y=%27102%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27105%27 y=%27286%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27469%27 y=%27286%27 width=%2778%27 height=%27114%27/%3E%3Crect x=%27287%27 y=%27470%27 width=%2778%27 height=%27114%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--moss:#4F5A2C;--moss2:#3d4622;--lichen:#8A9E4E;--alpaca:#F1EADB;--wool:#1C1A17;--coch:#A3203A;--qolle:#E0A526;--indigo:#22305E;
+--bg:light-dark(#F1EADB,#14160E);--ink:light-dark(#1C1A17,#EDE6D6);--soft:light-dark(#5b5648,#b5ae9c);--line:light-dark(#d8cfbb,#33362a);--card:light-dark(#fffaf0,#1d2014)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;line-height:1.02;margin:0 0 .35em;letter-spacing:-.005em}
+h2{font-size:clamp(40px,6vw,76px)}h3{font-size:clamp(24px,2.4vw,30px);font-weight:600}
+em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+p{max-width:64ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,128px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.lede{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,2.4vw,30px);line-height:1.3;max-width:34ch}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--coch);color:#fff;text-decoration:none;font-weight:600;border:0;font:600 16px "Inter Tight",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#8a1830;transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--qolle);outline-offset:3px}
+svg.mk{flex:none}
+
+/* nav */
+header.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);color:var(--alpaca);transition:background .3s,padding .3s}
+header.top.solid{background:rgba(61,70,34,.94);backdrop-filter:blur(8px);padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Antonio,sans-serif;font-weight:600;font-size:15px;line-height:.95;letter-spacing:.06em}
+.brand svg{width:34px}
+header.top nav{display:flex;gap:4px;margin-left:auto}
+header.top nav a{text-decoration:none;padding:10px 12px;font-size:15px;opacity:.9}
+header.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+header.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){header.top nav{display:none}header.top .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;color:var(--alpaca);overflow:hidden;background:var(--wool)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.55) 0%,rgba(28,26,23,.05) 30%,rgba(28,26,23,.15) 55%,rgba(28,26,23,.82) 100%);pointer-events:none}
+.hero .copy{position:absolute;z-index:2;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(90px,12vh,140px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(52px,10.5vw,168px);line-height:.9;margin:0;text-transform:uppercase}
+.hero h1 span{display:block;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;text-transform:none;font-size:.42em;line-height:1.1;color:#f3d9a0}
+.hero .side p{font-size:18px;max-width:38ch}
+.hero .side .row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero .copy{grid-template-columns:1fr;bottom:110px}}
+.hero .bar{position:absolute;z-index:3;left:max(4vw,16px);right:max(4vw,16px);bottom:24px;display:flex;align-items:center;gap:16px;font-size:13.5px}
+.segs{display:flex;gap:6px;flex:1;max-width:420px}
+.segs button{flex:1;height:44px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.segs button::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(241,234,219,.3);border-radius:2px}
+.segs button i{position:absolute;left:0;top:50%;height:3px;width:0;background:var(--alpaca);border-radius:2px}
+.cap{flex:1;text-align:right;opacity:.85}
+.pp{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(241,234,219,.6);background:transparent;color:var(--alpaca);cursor:pointer;display:grid;place-items:center}
+
+
+/* manifesto */
+.mani{background:var(--bg)}
+.mani .big{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.6vw,64px);line-height:1.12;max-width:22ch;margin:0}
+.mani .big b{font-family:Antonio,sans-serif;font-weight:700;color:var(--coch);font-size:1.08em}
+.stat b{display:block;font-family:Antonio,sans-serif;font-size:clamp(52px,7vw,92px);line-height:1;color:var(--moss)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--lichen)}}
+:root[data-theme=dark] .stat b{color:var(--lichen)}
+
+/* journeys */
+.jr{background:var(--moss);color:var(--alpaca)}
+.jr .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.media{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:var(--moss2)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s}
+.media video{opacity:0}
+.media:hover video,.media.play video{opacity:1}
+.media:hover img{transform:scale(1.04)}
+.media .badge{position:absolute;z-index:2;left:16px;top:16px;background:var(--alpaca);color:var(--wool);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid rgba(241,234,219,.25);margin:24px 0}
+.facts div{padding:14px 10px 14px 0;font-size:14px;opacity:.9}
+.facts b{display:block;font-family:Antonio,sans-serif;font-size:24px;font-weight:600;opacity:1}
+.days{list-style:none;padding:0;margin:0 0 24px;counter-reset:d}
+.days li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed rgba(241,234,219,.22);font-size:15.5px}
+.days li span{font-family:Antonio,sans-serif;font-weight:600;color:#f3d9a0}
+.note{font-size:13.5px;opacity:.75}
+.urg{font-size:15px;background:rgba(224,165,38,.16);border-left:3px solid var(--qolle);padding:10px 14px;border-radius:0 4px 4px 0}
+.inc{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
+.inc li{font-size:14px;border:1px solid rgba(241,234,219,.35);border-radius:999px;padding:6px 12px}
+.inc li::before{content:"✓ ";color:#f3d9a0}
+/* fleece to fabric scroller */
+.f2f{background:var(--wool);color:var(--alpaca);padding-inline:0}
+.f2f .head{padding-inline:max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;max-width:calc(1240px + 10vw);margin:auto}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:40px max(5vw,16px) 24px;scrollbar-width:thin;scrollbar-color:var(--coch) transparent}
+.step{flex:0 0 min(78vw,420px);scroll-snap-align:start;min-width:0}
+.step .media{aspect-ratio:3/4}
+.step .media video{opacity:1}
+.step .n{font-family:Antonio,sans-serif;color:var(--qolle);font-size:15px;font-weight:600;margin:18px 0 4px}
+.step h3{font-size:34px;margin-bottom:6px}
+.step p{font-size:15.5px;opacity:.85}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(241,234,219,.5);background:transparent;color:var(--alpaca);font-size:22px;cursor:pointer}
+.arrows button:hover{background:var(--coch);border-color:var(--coch)}
+.credit{font-size:13px;opacity:.6;margin-top:6px}
+
+/* ways in */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border-block:1px solid var(--line)}
+.way{background:var(--bg);padding:36px 28px 40px;display:flex;flex-direction:column;gap:10px;transition:background .3s,color .3s;text-decoration:none}
+.way:hover{background:var(--moss);color:var(--alpaca)}
+.way:hover .soft{color:#ddd5bf}
+.way h3{font-size:32px}
+.way .ic{width:56px;height:56px;margin-bottom:12px}
+
+/* mosaic */
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(120px,14vw,190px);gap:10px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:4px}
+.mosaic img,.mosaic video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.mosaic figure:hover img{transform:scale(1.06)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(28,26,23,.8));color:var(--alpaca);font-size:13.5px}
+.m1{grid-column:span 3;grid-row:span 2}.m2{grid-column:span 3;grid-row:span 2}.m3{grid-column:span 2;grid-row:span 2}.m4{grid-column:span 2;grid-row:span 2}.m5{grid-column:span 2;grid-row:span 2}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.mosaic figure{grid-column:span 1!important;grid-row:span 1!important}.mosaic .m1{grid-column:span 2!important;grid-row:span 2!important}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px;margin-top:48px}
+.team img{width:128px;height:128px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05);border:4px solid var(--lichen);margin-bottom:16px}
+.team h3{font-size:26px;margin-bottom:2px}
+.team .role{font-family:Antonio,sans-serif;color:var(--coch);font-weight:600;font-size:16px;margin-bottom:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .team .role{color:var(--qolle)}}
+:root[data-theme=dark] .team .role{color:var(--qolle)}
+
+/* ethics */
+.eth{background:var(--coch);color:var(--alpaca)}
+.eth .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px;margin-top:48px}
+.eth h3{font-size:28px}
+.eth .big{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,70px);line-height:1.05;max-width:18ch;margin:0}
+
+/* books */
+.books{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.books .cov{background:#e3d6bd;border-radius:6px;padding:clamp(24px,5vw,60px)}
+@media(max-width:760px){.books{grid-template-columns:1fr}}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-family:Antonio,sans-serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;min-height:44px}
+summary::after{content:"+";color:var(--coch);transition:transform .3s;font-size:1.3em;line-height:.8}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:16px;color:var(--soft)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* reserve */
+.res{position:relative;color:var(--alpaca);overflow:hidden;background:var(--wool)}
+.res>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.res .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:860px){.res .in{grid-template-columns:1fr}}
+form{background:var(--alpaca);color:var(--wool);border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px "Inter Tight",sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid #c9bea5;background:#fffaf0;color:var(--wool);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#out{font-size:15px;display:none;background:#e9f0d8;border-radius:6px;padding:14px}
+#out.show{display:block}
+
+/* footer */
+footer{background:var(--moss2);color:var(--alpaca);font-size:15px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px}
+footer h4{font-family:Antonio,sans-serif;font-size:20px;margin:0 0 10px;font-weight:600}
+footer a{opacity:.9}
+footer .cred{grid-column:1/-1;border-top:1px solid rgba(241,234,219,.2);padding-top:20px;font-size:13px;opacity:.7}
+.weave{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Crect width='48' height='24' fill='%231C1A17'/%3E%3Cpath d='M0 12 12 0 24 12 12 24Z' fill='%23A3203A'/%3E%3Cpath d='M24 12 36 0 48 12 36 24Z' fill='%23E0A526'/%3E%3Cpath d='M9 12 12 9 15 12 12 15Z' fill='%23F1EADB'/%3E%3Cpath d='M33 12 36 9 39 12 36 15Z' fill='%2322305E'/%3E%3C/svg%3E");background-size:48px 24px}
+
+/* scroll reveal: progressive, content visible without it */
+@supports (animation-timeline:view()){
+  .par img{animation:par linear both;animation-timeline:view()}
+  @keyframes par{from{transform:scale(1.15) translateY(-4%)}to{transform:scale(1.15) translateY(4%)}}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero video{transition:none}}
+
+.mani .big{max-width:26ch}
+:root[data-theme=dark] summary::after{color:var(--qolle)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) summary::after{color:var(--qolle)}}
+form :focus-visible,.mani :focus-visible{outline-color:var(--coch)}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.lang button,header.top .btn{min-height:44px}
+@media(max-width:700px){.hero .bar{flex-wrap:wrap}.cap{flex-basis:100%;order:3;text-align:left}.segs{max-width:none}.segs button{min-width:24px}.hero .copy{bottom:150px}}
+@media(max-width:420px){header.top .btn{display:inline-flex;padding:0 14px;font-size:14px}.brand span{display:none}}
+.way h3{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .mosaic figure{animation:unroll linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes unroll{from{clip-path:inset(0 0 100% 0 round 6px)}to{clip-path:inset(0 round 6px)}}
+  .hero .copy{animation:lift linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+  @keyframes lift{to{translate:0 -18vh;opacity:0}}
+}}
+
+/* residencies scroll story */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:8px}
+.stage{position:sticky;top:84px;height:calc(100svh - 120px);min-height:420px;border-radius:8px;overflow:hidden;background:var(--moss2);color:var(--alpaca)}
+.scene{position:absolute;inset:0;margin:0;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.scene.on{clip-path:inset(0);z-index:2}
+.scene img,.scene video{width:100%;height:100%;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.35),transparent 30%,transparent 50%,rgba(28,26,23,.8))}
+.scene figcaption{position:absolute;z-index:2;left:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,32px)}
+.place{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(56px,9vw,150px);line-height:.85;margin:0 0 12px;letter-spacing:-.01em;max-width:none}
+.geo{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.9}
+.geo span+span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--qolle);transform:rotate(45deg);margin:0 12px 2px -12px;vertical-align:middle}
+.cr{position:absolute;z-index:2;right:14px;top:58px;font-size:12px;opacity:.7}
+.tabs{position:absolute;z-index:3;left:14px;top:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(241,234,219,.5);background:rgba(28,26,23,.35);color:var(--alpaca);font:600 13.5px "Inter Tight",sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-current=true]{background:var(--alpaca);color:var(--wool);border-color:var(--alpaca)}
+.chap{min-height:calc(100svh - 120px);padding:6svh 0 12svh;opacity:.32;transition:opacity .6s}
+.chap.on{opacity:1}
+.chap:first-child{padding-top:0}
+.chap .when{font-family:Antonio,sans-serif;font-size:clamp(20px,2.2vw,26px);color:#f3d9a0;margin-bottom:8px}
+.chap h3{font-size:clamp(38px,4.4vw,60px);font-weight:700}
+.days{list-style:none;margin:28px 0 12px;padding:0 0 0 30px;position:relative}
+.days::before{content:"";position:absolute;left:7px;top:10px;bottom:16px;width:2px;background:var(--qolle);transform-origin:top}
+.days li{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:8px 0 14px;font-size:15.5px}
+.days li::before{content:"";position:absolute;left:-29px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--moss);border:2px solid var(--qolle)}
+.chap.on .days li::before{background:var(--qolle);transition:background .4s}
+.days li span{font-family:Antonio,sans-serif;font-weight:600;color:#f3d9a0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;transition:transform .5s}
+.strip img:hover{transform:translateY(-6px) rotate(-1deg)}
+.chap .inc{margin-bottom:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:no-preference){
+  .kb{animation:kb 22s ease-in-out infinite alternate}
+  @keyframes kb{to{transform:scale(1.14) translate(-2%,-3%)}}
+  @supports(animation-timeline:view()){.days::before{animation:thread linear both;animation-timeline:view();animation-range:entry 20% cover 55%}@keyframes thread{from{transform:scaleY(0)}}}
+}
+@media(max-width:860px){
+  .story{grid-template-columns:1fr;gap:0}
+  .stage{top:60px;height:42svh;min-height:260px;z-index:4;margin:0 calc(-1*max(5vw,16px));border-radius:0}
+  .cr{top:auto;bottom:8px}
+  .chap{min-height:auto;padding:36px 0 56px;opacity:1}
+  .chap:first-child{padding-top:36px}
+}
+.lang{display:flex;border:1.5px solid rgba(241,234,219,.6);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:transparent;color:inherit;border:0;font:600 14px "Inter Tight",sans-serif;min-width:44px;cursor:pointer;padding:0 10px}
+.lang button[aria-pressed=true]{background:var(--alpaca);color:var(--wool)}
+@media(max-width:860px){header.top .lang{margin-left:auto}header.top .btn{margin-left:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="100 98 452 490">
+    <rect x="287" y="102" width="78" height="114" fill="var(--l,#c9d39a)"/>
+    <rect x="183" y="159" width="78" height="114" fill="var(--d,#F1EADB)"/><rect x="391" y="159" width="78" height="114" fill="var(--d,#F1EADB)"/>
+    <rect x="105" y="286" width="78" height="114" fill="var(--l,#c9d39a)"/><rect x="287" y="286" width="78" height="114" fill="var(--d,#F1EADB)"/><rect x="469" y="286" width="78" height="114" fill="var(--l,#c9d39a)"/>
+    <rect x="183" y="413" width="78" height="114" fill="var(--d,#F1EADB)"/><rect x="391" y="413" width="78" height="114" fill="var(--d,#F1EADB)"/>
+    <rect x="287" y="470" width="78" height="114" fill="var(--l,#c9d39a)"/>
+  </symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="Santiago Arte Textil"><svg class="mk" viewBox="100 98 452 490"><use href="#mark"/></svg><span>SANTIAGO<br>ARTE TEXTIL</span></a>
+  <nav aria-label="Main" data-es-aria="Principal"><a href="#journeys" data-es="Residencias">Residencies</a><a href="#craft" data-es="El oficio">The craft</a><a href="#ways" data-es="Cómo participar">Ways to join</a><a href="#people" data-es="Equipo">People</a><a href="#faq" data-es="Preguntas">FAQ</a></nav>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button id="lgEN" aria-pressed="true" lang="en">EN</button><button id="lgES" aria-pressed="false" lang="es">ES</button></div>
+  <a class="btn" href="#reserve" data-es="Ver disponibilidad">Check availability</a>
+</header>
+
+<section class="hero" id="hero" aria-label="Intro" data-es-aria="Inicio">
+  <video id="h0" class="on" muted playsinline preload="auto" poster="media/v-spin.webp" src="media/v-spin.mp4"></video>
+  <video id="h1" muted playsinline preload="auto"></video>
+  <div class="copy">
+    <h1 data-es="Teje con<br>los Andes">Weave with<br>the Andes</h1>
+    <div class="side">
+      <p data-es="Residencias textiles en grupos pequeños en Perú y Chile. Aprende telar de cintura, tintes naturales y bordado en lana con maestras tejedoras quechuas e historiadoras textiles. Sin experiencia previa y con apoyo en inglés. Desde 2011.">Small-group textile residencies in Peru and Chile. Learn backstrap weaving, natural dyes and wool embroidery from Quechua master weavers and textile historians. No experience needed, English support available. Since 2011.</p>
+      <div class="row"><a class="btn" href="#journeys" data-es="Ver fechas de enero 2027">See January 2027 dates</a><a class="btn ghost" href="#craft" data-es="Mira el oficio">Watch the craft</a></div>
+    </div>
+  </div>
+  <div class="bar">
+    <button class="pp" id="pp" aria-label="Pause"></button>
+    <div class="segs" id="segs"></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band mani" id="about"><div class="in">
+  <p class="big rv" data-es="Esto no es un tour. Es una residencia: días en el telar, noches con quienes te enseñaron.">This is not a tour. It is a residency: days at the loom, nights with the people who taught you.</p>
+  <p class="soft" style="margin-top:40px;max-width:60ch" data-es="Santiago Arte Textil nació en 2011 en Santiago de Chile como Centro de Estudios Textiles Latinoamericanos. Hoy más de 32.000 personas siguen nuestro trabajo.">Santiago Arte Textil was founded in 2011 in Santiago de Chile as a center for Latin American textile studies. More than 32,000 people follow our work today.</p>
+</div></section>
+
+<section class="band jr" id="journeys"><div class="in">
+  <div class="head">
+    <h2 data-es="Residencias<br>2027">Residencies<br>2027</h2>
+    <p class="lede" style="color:#e7dfc9" data-es="Cada una es pequeña y sin prisa, con maestras a las que llamarás por su nombre.">Each one is small and unhurried, with teachers you will call by name.</p>
+  </div>
+
+  <div class="story">
+    <div class="stage" aria-hidden="true">
+      <figure class="scene on" data-i="0">
+        <video src="media/v-loom.mp4" poster="media/v-loom.webp" muted loop playsinline preload="none"></video>
+        <figcaption><p class="place">Calca</p><div class="geo"><span data-es="Valle Sagrado, Perú">Sacred Valley, Peru</span><span>≈ 2,900 m</span><span data-es="3–10 enero 2027">Jan 3–10, 2027</span></div></figcaption>
+        <small class="cr">P. A. Leclercq, CC BY-SA</small>
+      </figure>
+      <figure class="scene" data-i="1">
+        <img class="kb" src="media/embroidery-berries.webp" alt="" loading="lazy">
+        <figcaption><p class="place">Cáhuil</p><div class="geo"><span data-es="O'Higgins, Chile">O'Higgins, Chile</span><span data-es="Costa del Pacífico">Pacific coast</span><span data-es="15–17 enero 2027">Jan 15–17, 2027</span></div></figcaption>
+        <small class="cr">Santiago Arte Textil</small>
+      </figure>
+      <figure class="scene" data-i="2">
+        <video src="media/v-mexico-loom.mp4" poster="media/v-mexico-loom.webp" muted loop playsinline preload="none"></video>
+        <figcaption><p class="place">Encuentros</p><div class="geo"><span data-es="Chile y Latinoamérica">Chile &amp; Latin America</span><span data-es="Todo el año">Year-round</span></div></figcaption>
+        <small class="cr">Mixkit</small>
+      </figure>
+      <div class="tabs"><button data-go="0">Calca</button><button data-go="1">Cáhuil</button><button data-go="2">Encuentros</button></div>
+    </div>
+
+    <div class="chapters">
+      <article class="chap on" id="calca" data-i="0">
+        <div class="when" data-es="3 al 10 de enero de 2027 · 8 días">January 3–10, 2027 · 8 days</div>
+        <h3 data-es="Arte Textil Andino y Cultura">Andean Textile Art &amp; Culture</h3>
+        <p data-es="Una residencia inmersiva en Calca, en el Valle Sagrado de los Incas, para conectar con los saberes, la historia y la fuerza del tejido andino. Aprenderás telar de cintura con maestras tejedoras, escucharás a historiadoras textiles y pasarás un día con la comunidad quechua de Accha Alta.">An immersive residency in Calca, in the Sacred Valley of the Incas. You connect with the knowledge, history and strength of Andean weaving: you learn the backstrap loom from master weavers, hear from textile historians, and spend a day with the Quechua community of Accha Alta.</p>
+        <ol class="days">
+          <li><span data-es="Días 1–2">Days 1–2</span><div data-es="Llegada, instalación y aclimatación. Teoría: diez mil años de tejido andino.">Arrive, settle in and acclimatize. Theory: 10,000 years of Andean cloth.</div></li>
+          <li><span data-es="Días 3–5">Days 3–5</span><div data-es="Mañanas en el telar de cintura con maestras. Urdes y tejes tu propia faja.">Mornings at the backstrap loom with master weavers. You warp and weave your own band.</div></li>
+          <li><span data-es="Día 6">Day 6</span><div data-es="Un día en la comunidad quechua de Accha Alta.">A day in the Quechua community of Accha Alta.</div></li>
+          <li><span data-es="Días 7–8">Days 7–8</span><div data-es="Terminas tu pieza, la compartes con el grupo y nos despedimos.">Finish your piece, share it with the group and say goodbye.</div></li>
+        </ol>
+        <p class="note" data-es="Este plan por día es un ejemplo; te enviamos el programa completo si lo pides.">This day plan is a sample; the full program is sent on request.</p>
+        <div class="strip">
+          <img src="media/weavers-group.webp" alt="Residency group with Quechua weavers in traditional dress" data-es-alt="Grupo de la residencia con tejedoras quechuas en traje tradicional" loading="lazy">
+          <img src="media/calca-lodge.webp" alt="Residency lodging in Calca, with garden and mountains" data-es-alt="Alojamiento de la residencia en Calca, con jardín y montañas" loading="lazy">
+          <img src="media/adobe-village.webp" alt="Outdoor workshop beside adobe houses" data-es-alt="Taller al aire libre junto a casas de adobe" loading="lazy">
+        </div>
+        <ul class="inc"><li data-es="Alojamiento y comidas">Lodging &amp; meals</li><li data-es="Materiales y telar">Materials &amp; loom</li><li data-es="Traslados">Transfers</li><li data-es="Apoyo en inglés">English support</li><li data-es="Depósito y cancelación">Deposit &amp; cancellation terms</li></ul>
+        <p class="urg" data-es="Comienza el 3 de enero. Los vuelos a Cusco se llenan en las fiestas: escríbenos esta semana para confirmar cupos.">Starts January 3. Flights to Cusco fill up over the holidays, so write to us this week to check places.</p>
+        <div class="ctas"><a class="btn" href="#reserve" data-pick="calca" data-es="Pedir programa y precio">Get the full program &amp; price</a><a class="btn ghost" href="https://canva.link/t3ki0ekwl1ir1e3" target="_blank" rel="noopener" data-es="Ver programa (PDF)">View the program (PDF)</a></div>
+      </article>
+
+      <article class="chap" id="cahuil" data-i="1">
+        <div class="when" data-es="15 al 17 de enero de 2027 · 3 días">January 15–17, 2027 · 3 days</div>
+        <h3 data-es="Tintes naturales y bordado en lana">Natural Dyes &amp; Wool Embroidery</h3>
+        <p data-es="Tres días en Cáhuil, junto a la laguna cerca de Pichilemu, en la región de O'Higgins. Tiñes lana con plantas y luego bordas el paisaje que te rodea. Combínalo con una estadía en Santiago o en los valles vitivinícolas.">Three days in Cáhuil, by the lagoon near Pichilemu in Chile's O'Higgins region. You dye wool with plants, then embroider the landscape around you. Combine it with a stay in Santiago or the wine valleys.</p>
+        <div class="strip">
+          <img src="media/embroidery-flowers.webp" alt="Wool embroidery of yellow flowers" data-es-alt="Bordado en lana de flores amarillas" loading="lazy">
+          <img src="media/arpillera.webp" alt="Embroidered landscape in colored wool" data-es-alt="Paisaje bordado en lanas de colores" loading="lazy">
+          <img src="media/hands-table.webp" alt="Hands working at a table with textiles" data-es-alt="Manos trabajando en una mesa con textiles" loading="lazy">
+        </div>
+        <ul class="inc"><li data-es="Tintes vegetales">Plant dyes</li><li data-es="Bordado en lana">Wool embroidery</li><li data-es="Laguna y costa">Lagoon &amp; coast</li><li data-es="Apoyo en inglés">English support</li></ul>
+        <div class="ctas"><a class="btn" href="#reserve" data-pick="cahuil" data-es="Pedir programa y precio">Get the full program &amp; price</a><a class="btn ghost" href="https://www.canva.com/design/DAHUFCkD9JA/WYtxc8_ytGkE87dzdvjT-Q/view?utm_content=DAHUFCkD9JA&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h20da000bce" target="_blank" rel="noopener" data-es="Ver programa (PDF)">View the program (PDF)</a></div>
+      </article>
+
+      <article class="chap" id="encuentros" data-i="2">
+        <div class="when" data-es="Durante todo el año">Throughout the year</div>
+        <h3 data-es="Encuentros textiles">Encuentros: textile journeys</h3>
+        <p data-es="Viajes de intercambio cultural por Chile y Latinoamérica para aprender arte textil junto a comunidades locales: de los Andes al mundo maya. Grupos pequeños; el itinerario sigue a quienes tejen.">Cultural exchange journeys across Chile and Latin America, learning textile art with local communities, from the Andes to the Maya world. Groups are small, and the itinerary follows the makers.</p>
+        <div class="strip">
+          <img src="media/poncho-man.webp" alt="Andean man in a woven poncho and hat facing the mountains" data-es-alt="Hombre andino con poncho y chullo frente a las montañas" loading="lazy">
+          <img src="media/quinoa-volcano.webp" alt="Group in a field of quinoa below a snow-capped volcano" data-es-alt="Grupo en un campo de quinoa bajo un volcán nevado" loading="lazy">
+          <img src="media/forest-fibres.webp" alt="Group on a forest trail holding plant fibers" data-es-alt="Grupo en un sendero del bosque con fibras vegetales" loading="lazy">
+        </div>
+        <div class="ctas"><a class="btn" href="#reserve" data-pick="encuentros" data-es="Recibir próximas fechas">Get the next dates</a><a class="btn ghost" href="https://www.instagram.com/p/DR0Ooh4EWh5/" target="_blank" rel="noopener" data-es="Próximos destinos en Instagram">Upcoming destinations on Instagram</a></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="band f2f" id="craft">
+  <div class="head">
+    <div><h2 data-es="Del vellón<br>a la tela">From fleece<br>to fabric</h2><p class="soft" style="color:#b5ae9c" data-es="Siete gestos milenarios. Desliza para ver más.">Seven gestures, each thousands of years old. Scroll sideways.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Previous" data-es-aria="Anterior">←</button><button id="next" aria-label="Next" data-es-aria="Siguiente">→</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Fleece to fabric" data-es-aria="Del vellón a la tela"></div>
+</section>
+
+<section id="ways" aria-label="Ways to join" data-es-aria="Cómo participar">
+  <div class="band" style="padding-bottom:40px"><div class="in"><h2 class="rv" data-es="Cuatro formas de participar">Four ways to join</h2><p class="lede soft" data-es="Algunas personas vienen un fin de semana; otras vuelven cada año.">Some people come for one weekend, and some come back every year.</p></div></div>
+  <div class="ways" id="waylist"></div>
+</section>
+
+<section class="band"><div class="in">
+  <h2 class="rv" style="max-width:14ch" data-es="Momentos de residencias pasadas">Moments from past residencies</h2>
+  <div class="mosaic" style="margin-top:40px">
+    <figure class="m1 par"><img src="media/adobe-village.webp" alt="Outdoor workshop beside adobe houses with weavers" data-es-alt="Taller al aire libre junto a casas de adobe con tejedoras" loading="lazy"><figcaption data-es="Aprendiendo sobre el pasto, Valle Sagrado">Learning on the grass, Sacred Valley</figcaption></figure>
+    <figure class="m2"><video src="media/sat-weaving-band.mp4" poster="media/sat-weaving-band.webp" muted loop playsinline preload="none" style="object-position:center 40%"></video><figcaption data-es="Una primera faja en telar de cintura">A first band on the backstrap loom</figcaption></figure>
+    <figure class="m3"><img src="media/braided-cords.webp" alt="Hands holding braided fiber cords" data-es-alt="Manos sosteniendo cordones de fibra trenzada" loading="lazy"><figcaption data-es="Trenzas de fibra de camélido">Braids of camelid fiber</figcaption></figure>
+    <figure class="m4"><img src="media/bands-branch.webp" alt="Woven Andean bands hanging from a branch" data-es-alt="Fajas andinas tejidas colgando de una rama" loading="lazy"><figcaption data-es="Fajas terminadas, secándose al sol">Finished bands, drying in the sun</figcaption></figure>
+    <figure class="m5"><img src="media/forest-fibres.webp" alt="Group on a forest trail holding plant fibers" data-es-alt="Grupo en un sendero del bosque con fibras vegetales" loading="lazy"><figcaption data-es="Recolectando fibras vegetales">Gathering plant fibers</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="people" style="background:var(--card)"><div class="in">
+  <h2 class="rv" data-es="Con quién aprendes">Who you learn with</h2>
+  <p class="lede soft" data-es="Formación de museo, trabajo de campo y siempre junto a las maestras tejedoras a quienes pertenece este saber.">Museum-trained, field-tested, and always in the company of the master weavers whose knowledge this is.</p>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="band eth"><div class="in">
+  <h2 data-es="Cómo trabajamos con las comunidades">How we work with communities</h2>
+  <div class="cols">
+    <div><h3 data-es="Cada pieza tiene nombre">Every piece has a name</h3><p data-es="Damos crédito a cada tejedora y a su comunidad por su nombre, en fotos, etiquetas y publicaciones.">We credit each weaver and her community by name, in our photos, labels and posts.</p></div>
+    <div><h3 data-es="Primero el consentimiento">Consent first</h3><p data-es="Pedimos permiso antes de cada fotografía. La imagen de una persona nunca se usa comercialmente sin autorización firmada.">We ask before every photograph. A person's image is never used commercially without signed permission.</p></div>
+    <div><h3 data-es="Pago justo y transparente">Fair pay, published</h3><p data-es="Las maestras reciben pago como docentes, y puedes preguntarnos cómo se reparte cada tarifa.">Master weavers are paid as teachers, and you can ask us how each fee is shared.</p></div>
+    <div><h3 data-es="Los motivos tienen dueño">Motifs belong to someone</h3><p data-es="Nunca copiamos el diseño de una comunidad para un producto sin pedir permiso y dar crédito.">We never copy a community's design for a product without asking permission and giving credit.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in books">
+  <div class="cov"><img src="media/book-gasas.webp" alt="Gasas Prehispánicas, Guía Práctica" loading="lazy"></div>
+  <div>
+    <h2 class="rv" data-es="Lee antes de viajar">Read before you go</h2>
+    <p class="lede" style="margin-bottom:24px" data-es="<em>«En las sutiles estructuras de las gasas se refleja el pensamiento del habitante andino y su forma de dialogar con los dioses.»</em>"><em>“In the fine structure of the gauze lives the thought of the Andean people, and their way of speaking with the gods.”</em></p>
+    <p data-es="<b>Guía Práctica: Manual de gasas prehispánicas</b>, de Graciela Foradori. Disponible por mensaje."><b>Guía Práctica: Manual de gasas prehispánicas</b>, by Graciela Foradori. A practical guide to pre-Hispanic gauze weaves. Available by message.</p>
+    <p data-es="<b>Fibras de Mar y Tierra</b>, de Carla Loayza Charad y Susan Herz Quito. Trenzado tradicional en fibra animal en Tarapacá. <a href='https://drive.google.com/file/d/1bw0o4YYdHT_CM7-SlJgzVWgtMhoz5oqU/view?usp=sharing' target='_blank' rel='noopener'>Léelo gratis en línea</a>."><b>Fibras de Mar y Tierra</b>, by Carla Loayza Charad and Susan Herz Quito. A study of traditional animal-fiber braiding in Tarapacá. <a href="https://drive.google.com/file/d/1bw0o4YYdHT_CM7-SlJgzVWgtMhoz5oqU/view?usp=sharing" target="_blank" rel="noopener">Read it free online</a>.</p>
+    <a class="btn ghost" href="#reserve" data-pick="books" data-es="Pedir un ejemplar">Ask for a copy</a>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="in faq">
+  <div><h2 class="rv" data-es="Antes de hacer la maleta">Before you pack</h2><p class="soft" data-es="Preguntas de viajeros. Si la tuya no está, escríbenos: te responde una persona.">Questions from travelers in the U.S. If yours isn't here, write to us; a person answers.</p></div>
+  <div id="faqs"></div>
+</div></section>
+
+<section class="band res" id="reserve">
+  <video src="media/v-andes.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="in">
+    <div>
+      <h2 data-es="Reserva<br>tu lugar">Reserve<br>your place</h2>
+      <p class="lede" style="color:#e7dfc9" data-es="Cuéntanos qué te interesa. Preguntar es gratis y no te compromete. Respondemos personalmente con fechas, programa completo y precio.">Tell us which residency interests you. Asking is free and commits you to nothing. We reply personally with dates, the full program and pricing in U.S. dollars.</p>
+      <p style="margin-top:32px">WhatsApp · <b>+56 9 8835 9398</b><br>Email · <b>contacto@santiagoartetextil.cl</b><br>Instagram · <a href="https://www.instagram.com/santiagotextil/" target="_blank" rel="noopener">@santiagotextil</a></p>
+    </div>
+    <form id="f" novalidate>
+      <div class="two"><label><span data-es="Nombre">Name</span><input id="nm" autocomplete="name" required></label><label><span data-es="Correo">Email</span><input id="em" type="email" autocomplete="email" required></label></div>
+      <label><span data-es="Me interesa">I'm interested in</span><select id="pg">
+        <option value="calca" data-es="Calca, Perú · 3–10 ene 2027">Calca, Peru · Jan 3–10, 2027</option>
+        <option value="cahuil" data-es="Cáhuil, Chile · 15–17 ene 2027">Cáhuil, Chile · Jan 15–17, 2027</option>
+        <option value="encuentros" data-es="Encuentros textiles">Encuentros textiles</option>
+        <option value="online" data-es="Talleres online">Online workshops</option>
+        <option value="books" data-es="Libros">Books</option>
+        <option value="bazar" data-es="Bazar SAT">Bazar SAT</option>
+        <option value="list2028" data-es="Lista de interés 2028">Interest list for 2028</option>
+        <option value="gift" data-es="Regalar una residencia o taller">Give a residency or workshop as a gift</option>
+        <option value="private" data-es="Un grupo privado">A private group</option></select></label>
+      <div class="two"><label><span data-es="Número de personas">Travelers</span><input id="nt" type="number" min="1" max="20" value="1" inputmode="numeric"></label><label><span data-es="Experiencia en tejido">Weaving experience</span><select id="xp"><option data-es="Ninguna aún">None yet</option><option data-es="Algo">Some</option><option data-es="Tejo con frecuencia">I weave regularly</option></select></label></div>
+      <label><span data-es="¿Algo que debamos saber?">Anything we should know?</span><textarea id="ms" placeholder="Dietary needs, mobility, questions about altitude…" data-es-ph="Alimentación, movilidad, preguntas sobre la altura…"></textarea></label>
+      <button class="btn" type="submit" style="justify-content:center" data-es="Enviar mi solicitud">Send my request</button>
+      <div id="out" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:56px"><div class="in">
+  <div><a class="brand" href="#hero" style="font-size:19px"><svg class="mk" viewBox="100 98 452 490" style="width:48px"><use href="#mark"/></svg><span>SANTIAGO<br>ARTE TEXTIL</span></a><p style="margin-top:16px;opacity:.8" data-es="Centro de Estudios Textiles Latinoamericanos.<br>Santiago de Chile, desde 2011.">Center for Latin American Textile Studies.<br>Santiago de Chile, since 2011.</p></div>
+  <div><h4 data-es="Residencias">Residencies</h4><a href="#journeys" data-es="Calca, Perú">Calca, Peru</a><br><a href="#journeys">Cáhuil, Chile</a><br><a href="#journeys">Encuentros</a></div>
+  <div><h4 data-es="Contacto">Contact</h4>+56 9 8835 9398<br>contacto@santiagoartetextil.cl<br><a href="https://www.instagram.com/santiagotextil/" target="_blank" rel="noopener">Instagram</a></div>
+  <div><h4 data-es="Marca">Brand</h4><a href="brand.html" data-es="Manual de marca">Brand manual</a></div>
+  <p class="cred" data-es="Créditos de video: hilado y tintes en Chinchero y tejido en Arequipa, de Pierre André Leclercq, con licencia <a href='https://creativecommons.org/licenses/by-sa/4.0/'>CC BY-SA 4.0</a>. Andes, alpaca y telar de pedal en México: Mixkit. Machu Picchu: Adrien Jacta, Pexels. Todas las demás fotos y videos © Santiago Arte Textil.">Video credits: Chinchero spinning, Chinchero natural dyes and Arequipa weaving by Pierre André Leclercq, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Andes, alpaca and the Mexican pedal loom from Mixkit; Machu Picchu by Adrien Jacta on Pexels. All other photos and video © Santiago Arte Textil.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='en';
+try{lang=localStorage.getItem('sat-lang')||(navigator.language||'').slice(0,2)}catch(e){lang=(navigator.language||'').slice(0,2)}
+if(lang!=='es')lang='en';
+const T=(en,es)=>lang==='es'?es:en;
+
+/* hero playlist */
+const clips=[
+ ['v-spin','Drop spinning in Chinchero, Peru','Hilado con pushka en Chinchero, Perú','P. A. Leclercq, CC BY-SA'],
+ ['v-andes','A high valley in the Andes','Un valle alto en los Andes','Mixkit'],
+ ['v-mexico-loom','Pedal-loom weaving, Mexico','Tejido en telar de pedal, México','Mixkit'],
+ ['v-dye','Wool dyed with natural dyes, Chinchero','Lana teñida con tintes naturales, Chinchero','P. A. Leclercq, CC BY-SA'],
+ ['v-machu','Machu Picchu, a day trip by road and train from Calca','Machu Picchu, a un día de excursión en auto y tren desde Calca','Adrien Jacta, Pexels'],
+ ['v-loom','Weavers at work, Arequipa','Tejedoras trabajando, Arequipa','P. A. Leclercq, CC BY-SA']];
+const vids=[$('h0'),$('h1')],segs=$('segs'),cap=$('cap');
+segs.innerHTML=clips.map(()=>`<button><i></i></button>`).join('');
+const segBtns=[...segs.querySelectorAll('button')],bars=segBtns.map(b=>b.firstChild);
+let cur=0,front=0,paused=reduce,seq=0,tmr,first=true;
+const capText=()=>{const c=clips[cur];cap.textContent=T(c[1],c[2])+' · '+c[3]};
+function show(i){
+  cur=(i+clips.length)%clips.length;
+  if(first){first=false;capText();if(!paused)vids[0].play().catch(()=>{});return}
+  const v=vids[1-front],old=vids[front],tok=++seq;clearTimeout(tmr);
+  v.src='media/'+clips[cur][0]+'.mp4';v.poster='media/'+clips[cur][0]+'.webp';
+  const p=paused?null:v.play();
+  Promise.resolve(p).catch(()=>{}).finally(()=>{if(tok!==seq)return;v.classList.add('on');old.classList.remove('on');tmr=setTimeout(()=>old.pause(),1400)});
+  front=1-front;capText();
+  bars.forEach((b,k)=>b.style.width=k<cur?'100%':'0');
+}
+vids.forEach(v=>{
+  v.addEventListener('timeupdate',()=>{if(v===vids[front]&&v.duration)bars[cur].style.width=(v.currentTime/v.duration*100)+'%'});
+  v.addEventListener('ended',()=>{if(v===vids[front])show(cur+1)});
+});
+segBtns.forEach((b,i)=>b.onclick=()=>show(i));
+const pp=$('pp');
+const icons={pause:'<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>',play:'<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg>'};
+function setPP(){pp.innerHTML=paused?icons.play:icons.pause;pp.setAttribute('aria-label',paused?T('Play video','Reproducir video'):T('Pause video','Pausar video'))}
+pp.onclick=()=>{paused=!paused;const v=vids[front];paused?v.pause():v.play().catch(()=>{});setPP()};
+
+/* pause hero when off screen */
+const hio=new IntersectionObserver(([e])=>{const v=vids[front];if(!e.isIntersecting)v.pause();else if(!paused)v.play().catch(()=>{})},{threshold:.05});
+hio.observe($('hero'));
+/* sticky header */
+const top=$('top');
+addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+
+/* data */
+const steps=[
+ ['Raise','Criar','Alpaca, llama and sheep give the fiber. Herding is still part of daily life in the high Andes.','Alpaca, llama y oveja dan la fibra. El pastoreo sigue siendo parte de la vida diaria en la puna.','v-alpaca','Mixkit'],
+ ['Spin','Hilar','The drop spindle (pushka) never stops: women spin while they walk, talk and watch the flock.','La pushka nunca se detiene: las mujeres hilan mientras caminan, conversan y cuidan el rebaño.','v-spin','P. A. Leclercq, CC BY-SA'],
+ ['Dye','Teñir','Cochineal for reds, q\'olle for yellows, indigo for blues. Mordants and water from the land fix each color.','Cochinilla para los rojos, q\'olle para los amarillos, añil para los azules. Mordientes y agua del lugar fijan cada color.','v-dye','P. A. Leclercq, CC BY-SA'],
+ ['Weave','Tejer','The backstrap loom ties the weaver to her work, so her own body sets the tension.','El telar de cintura une a la tejedora con su obra: su propio cuerpo da la tensión.','sat-weaving-band','Santiago Arte Textil'],
+ ['Treadle','Telar de pedal','The pedal loom came with the colonial era and is now at the heart of workshops from Mexico to Peru.','El telar de pedal llegó con la Colonia y hoy es el corazón de talleres desde México hasta Perú.','v-mexico-loom','Mixkit'],
+ ['Braid','Trenzar','Plant and animal fibers, braided into cords and slings, as people have done for thousands of years.','Fibras vegetales y animales trenzadas en cordones y hondas, como hace miles de años.','img:braiding-grass','Santiago Arte Textil'],
+ ['Embroider','Bordar','Wool on cloth: the landscape you walked through, stitched by hand.','Lana sobre tela: el paisaje que caminaste, bordado a mano.','img:embroidery-flowers','Santiago Arte Textil']];
+const ways=[
+ ['Residencies','Residencias','Several days of immersion with the communities, in the Andes and on the Chilean coast.','Varios días de inmersión con comunidades, en los Andes y en la costa chilena.','#journeys','','#4F5A2C','#8A9E4E'],
+ ['Online workshops','Talleres online','Live classes with teachers from across Latin America, from wherever you are.','Clases en vivo con profesoras de distintas partes de Latinoamérica, desde donde estés.','https://www.instagram.com/p/DeuzkdVEVgI/','','#A3203A','#E0A526'],
+ ['Encuentros','Encuentros','Cultural exchange journeys across Chile and Latin America, from the Andes to the Maya world.','Viajes de intercambio cultural por Chile y Latinoamérica, de los Andes al mundo maya.','#journeys','','#22305E','#8A9E4E'],
+ ['Bazar SAT','Bazar SAT','Our fair, held twice a year in Santiago: makers, workshops and a contemporary textile art show.','Nuestra feria dos veces al año en Santiago: artesanas, talleres y una muestra de arte textil contemporáneo.','#reserve','bazar','#5C3B24','#E0A526']];
+const team=[
+ ['marcela','Marcela Enríquez Bello','Director & founder','Directora y fundadora','Librarian and documentalist (Universidad de Chile). Head of the library and documentation center at the Museo Chileno de Arte Precolombino.','Bibliotecaria y documentalista (Universidad de Chile). Jefa de la biblioteca y centro de documentación del Museo Chileno de Arte Precolombino.'],
+ ['carla','Carla Loayza Charad','Historian','Historiadora','Has worked with backstrap looms in Bolivia, Peru and northern Chile. Co-author of Fibras de Mar y Tierra.','Ha trabajado con telar de cintura en Bolivia, Perú y el norte de Chile. Coautora de Fibras de Mar y Tierra.'],
+ ['susan','Susan Herz Quito','Artist & conservator','Artista y conservadora','Fine arts (Universidad de Chile), with diplomas in textile conservation and creation from the Pontificia Universidad Católica.','Licenciada en Artes (Universidad de Chile), con diplomados en conservación y creación textil de la Pontificia Universidad Católica.'],
+ ['catalina','Catalina Baeza Reyes','Community','Comunidad','Historian (Pontificia Universidad Católica). Your first point of contact before and during the journey.','Licenciada en Historia (Pontificia Universidad Católica). Tu primer contacto antes y durante el viaje.']];
+const faqs=[
+ ['Do I need weaving experience?','¿Necesito saber tejer?','No. You can arrive never having touched a backstrap loom. Teachers work one-on-one, and experienced weavers are given more advanced techniques.','No. Puedes llegar sin haber tocado nunca un telar de cintura. Las maestras enseñan de forma personalizada, y quienes ya tejen avanzan a técnicas más complejas.'],
+ ['How high is Calca? Will I feel the altitude?','¿A qué altura está Calca? ¿Sentiré la altura?','Calca is at about 2,900 m (9,500 ft), lower than Cusco at about 3,400 m (11,150 ft). The first days of the program are gentle so you can acclimatize. Talk to your doctor before you travel, especially if you have heart or lung conditions.','Calca está a unos 2.900 m, más baja que Cusco (unos 3.400 m). Los primeros días del programa son suaves para que te aclimates. Consulta a tu médico antes de viajar, sobre todo si tienes enfermedades cardíacas o respiratorias.'],
+ ['Do U.S. citizens need a visa?','¿Necesito visa?','Not for tourism. U.S. passport holders can enter both Peru and Chile without a visa. Your passport should be valid for at least six months. Check travel.state.gov before booking.','Depende de tu nacionalidad: revisa los requisitos de tu país para Perú y Chile antes de reservar.'],
+ ['How do I get there?','¿Cómo llego?','For Calca, fly to Lima, then to Cusco (about 1 h 20 min). Calca is about an hour from Cusco by road, and we can help arrange the transfer. For Cáhuil, fly to Santiago; the drive to Cáhuil takes about three to three and a half hours.','Para Calca, vuela a Lima y luego a Cusco (cerca de 1 h 20 min). Calca está a una hora de Cusco por carretera; te ayudamos con el traslado. Para Cáhuil, vuela a Santiago; el viaje a Cáhuil toma entre tres y tres horas y media.'],
+ ['What language are the classes in?','¿En qué idioma son las clases?','Classes are taught in Spanish, often with Quechua from the master weavers, and English support is available throughout. Just tell us when you write.','En español, muchas veces con quechua de las maestras, y con apoyo en inglés durante todo el programa. Solo avísanos al escribir.'],
+ ['What does the price include?','¿Qué incluye el precio?','You receive the full program, with what is and isn\'t included, when you write to us. We quote in U.S. dollars.','Al escribirnos recibes el programa completo con lo que incluye y lo que no. Cotizamos en dólares (USD) o pesos chilenos.'],
+ ['How do you work with the communities?','¿Cómo trabajan con las comunidades?','Through direct relationships with master weavers and with the community of Accha Alta. Teachers are paid as teachers, and every piece and photo credits its maker.','A través de relaciones directas con maestras tejedoras y con la comunidad de Accha Alta. Las maestras reciben pago como docentes, y cada pieza y foto da crédito a quien la hizo.']];
+
+const track=$('track');
+function render(){
+  track.querySelectorAll('video').forEach(v=>io.unobserve(v));
+  track.innerHTML=steps.map(([t,te,d,de,m,c],i)=>`<article class="step"><div class="media">${m.startsWith('img:')?`<img src="media/${m.slice(4)}.webp" alt="${T(t,te)}" loading="lazy">`:`<img src="media/${m}.webp" alt="" loading="lazy"><video src="media/${m}.mp4" muted loop playsinline preload="none" data-auto></video>`}</div><div class="n">${T('Step','Paso')} ${i+1} ${T('of','de')} ${steps.length}</div><h3>${T(t,te)}</h3><p>${T(d,de)}</p><div class="credit">${c}</div></article>`).join('');
+  track.querySelectorAll('video').forEach(v=>io.observe(v));
+  $('waylist').innerHTML=ways.map(([t,te,d,de,h,pick,a,b])=>`<a class="way" href="${h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}${pick?` data-pick="${pick}"`:''}><h3>${T(t,te)}</h3><p class="soft">${T(d,de)}</p><span>${T('Learn more','Ver más')} →</span></a>`).join('');
+  $('team').innerHTML=team.map(([k,n,r,re,d,de])=>`<div><img src="media/team-${k}.webp" alt="${n}" loading="lazy"><h3>${n}</h3><div class="role">${T(r,re)}</div><p class="soft" style="font-size:15.5px">${T(d,de)}</p></div>`).join('');
+  const open=[...document.querySelectorAll('#faqs details')].map(d=>d.open);
+  $('faqs').innerHTML=faqs.map(([q,qe,a,ae],i)=>`<details${(open.length?open[i]:i===0)?' open':''}><summary>${T(q,qe)}</summary><p>${T(a,ae)}</p></details>`).join('');
+  segBtns.forEach((b,i)=>b.setAttribute('aria-label',T('Clip ','Video ')+(i+1)+': '+T(clips[i][1],clips[i][2])));
+}
+
+/* language toggle: static text carries data-es; English is the HTML itself */
+function setLang(l){
+  lang=l;try{localStorage.setItem('sat-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelector('meta[name=description]').content=l==='es'?'Residencias textiles en grupos pequeños en los Andes. Aprende telar de cintura, tintes naturales y bordado con maestras tejedoras e historiadoras textiles. Desde 2011.':'Small-group textile residencies in the Andes. Learn backstrap weaving, natural dyes and embroidery with master weavers and textile historians. English support available. Since 2011.';
+  document.querySelectorAll('[data-es]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=l==='es'?el.dataset.es:el.dataset.en});
+  for(const [k,at] of [['esAlt','alt'],['esAria','aria-label']])document.querySelectorAll(`[data-${k==='esAlt'?'es-alt':'es-aria'}]`).forEach(el=>{const key='en'+k.slice(2);if(el.dataset[key]===undefined)el.dataset[key]=el.getAttribute(at);el.setAttribute(at,l==='es'?el.dataset[k]:el.dataset[key])});
+  document.querySelectorAll('[data-es-ph]').forEach(el=>{if(el.dataset.enPh===undefined)el.dataset.enPh=el.placeholder;el.placeholder=l==='es'?el.dataset.esPh:el.dataset.enPh});
+  $('lgEN').setAttribute('aria-pressed',l==='en');$('lgES').setAttribute('aria-pressed',l==='es');
+  render();capText();setPP();
+  const o=$('out');o.className='';o.textContent='';
+}
+$('lgEN').onclick=()=>setLang('en');$('lgES').onclick=()=>setLang('es');
+
+/* play videos only while visible */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('.mosaic video,.res>video').forEach(v=>io.observe(v));
+
+/* residencies: sticky stage follows the chapter being read */
+const scenes=[...document.querySelectorAll('.scene')],chaps=[...document.querySelectorAll('.chap')],tabs=[...document.querySelectorAll('.tabs button')];
+let act=0,jrIn=false;
+function sceneTo(i){
+  act=i;
+  scenes.forEach((sc,k)=>{sc.classList.toggle('on',k===i);const v=sc.querySelector('video');if(!v)return;if(k===i&&jrIn&&!reduce){v.preload='auto';v.play().catch(()=>{})}else v.pause()});
+  chaps.forEach((c,k)=>c.classList.toggle('on',k===i));
+  tabs.forEach((t,k)=>t.setAttribute('aria-current',k===i));
+}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)sceneTo(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+chaps.forEach(c=>cio.observe(c));
+const jio=new IntersectionObserver(([e])=>{jrIn=e.isIntersecting;sceneTo(act)});
+jio.observe($('journeys'));
+tabs.forEach(t=>t.onclick=()=>chaps[+t.dataset.go].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
+
+const stepW=()=>track.querySelector('.step').offsetWidth+20;
+$('prev').onclick=()=>track.scrollBy({left:-stepW(),behavior:reduce?'auto':'smooth'});
+$('next').onclick=()=>track.scrollBy({left:stepW(),behavior:reduce?'auto':'smooth'});
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)$('pg').value=a.dataset.pick});
+
+/* form -> WhatsApp link (no backend) */
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const out=$('out'),nm=$('nm').value.trim(),em=$('em').value.trim();
+  out.className='show';
+  if(!nm||!/^\S+@\S+\.\S+$/.test(em)){out.textContent=T('Please add your name and a valid email.','Ingresa tu nombre y un correo válido.');return}
+  const sel=o=>o.options[o.selectedIndex].textContent;
+  const msg=T(`Hello SAT! I'm ${nm} (${em}). I'm interested in: ${sel($('pg'))}. Travelers: ${$('nt').value||1}. Weaving experience: ${sel($('xp'))}. ${$('ms').value.trim()}`,
+              `¡Hola SAT! Soy ${nm} (${em}). Me interesa: ${sel($('pg'))}. Personas: ${$('nt').value||1}. Experiencia: ${sel($('xp'))}. ${$('ms').value.trim()}`);
+  out.textContent='';
+  const p=document.createElement('p');p.style.margin='0';p.textContent=T('Your message is ready. Send it by WhatsApp or email (contacto@santiagoartetextil.cl).','Tu mensaje está listo. Envíalo por WhatsApp o por correo (contacto@santiagoartetextil.cl).');
+  const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-top:8px';
+  const a=document.createElement('a');a.href='https://wa.me/56988359398?text='+encodeURIComponent(msg);a.textContent='WhatsApp →';a.className='btn';a.target='_blank';a.rel='noopener';
+  const m=document.createElement('a');m.href='mailto:contacto@santiagoartetextil.cl?subject='+encodeURIComponent('SAT · '+sel($('pg')))+'&body='+encodeURIComponent(msg);m.textContent=T('Email →','Correo →');m.className='btn ghost';
+  row.append(a,m);out.append(p,row);
+});
+
+setLang(lang);show(0);
+}
+</script>
+</body>
+</html>
